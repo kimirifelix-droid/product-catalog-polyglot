@@ -1,0 +1,14 @@
+# Terminal 1
+SUBSCRIBE inventory
+
+# Terminal 2
+PUBLISH inventory "Inventory update: 3 units of Wireless Headphones sold"
+
+# Expected output in Terminal 1:
+# 1) "subscribe"
+# 2) "inventory"
+# 3) "message"
+# 4) "inventory"
+# 5) "Inventory update: 3 units of Wireless Headphones sold"
+
+# Pub/Sub supports real-time notifications because subscribers receive messages immediately when publishers send them on a channel.

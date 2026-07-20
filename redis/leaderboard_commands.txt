@@ -1,0 +1,13 @@
+# Create a sorted set ranking products by price
+ZADD product_price_leaderboard 129.99 "Wireless Headphones" 199.99 "Smart Watch" 89.99 "Mechanical Keyboard" 59.99 "Coffee Maker" 49.99 "Backpack" 39.99 "Desk Lamp"
+
+# Return products ordered by highest price first
+ZREVRANGE product_price_leaderboard 0 -1 WITHSCORES
+
+# Expected ranking:
+# 1. Smart Watch - 199.99
+# 2. Wireless Headphones - 129.99
+# 3. Mechanical Keyboard - 89.99
+# 4. Coffee Maker - 59.99
+# 5. Backpack - 49.99
+# 6. Desk Lamp - 39.99

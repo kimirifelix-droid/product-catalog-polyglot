@@ -1,0 +1,10 @@
+# Cache the catalog product count
+SET catalog:product_count 6
+
+# Set an expiration time of 5 minutes (300 seconds)
+EXPIRE catalog:product_count 300
+
+# Retrieve the cached value
+GET catalog:product_count
+
+# Expected output: "6"
