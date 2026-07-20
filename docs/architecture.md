@@ -16,8 +16,12 @@ pgvector extends PostgreSQL with vector support for similarity search. This make
 - Redis caches catalog counts and supports leaderboard and pub/sub features for real-time updates.
 - PostgreSQL with pgvector stores product embeddings and enables semantic matching.
 
-```text
-Client --> MongoDB (product catalog)
-   |--> Redis (cache, leaderboard, pub/sub)
-   |--> PostgreSQL + pgvector (semantic search)
+```mermaid
+flowchart LR
+    Client[Client App] --> MongoDB[MongoDB Catalog]
+    Client --> Redis[Redis Cache / Leaderboard / Pub/Sub]
+    Client --> PG[PostgreSQL + pgvector]
+    MongoDB -->|product queries| Client
+    Redis -->|cached values and rankings| Client
+    PG -->|semantic search| Client
 ```

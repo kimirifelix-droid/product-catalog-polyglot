@@ -13,10 +13,10 @@ LIMIT 2;
 ```
 
 ## Returned products
-The top matches were expected to be:
+The two nearest products were:
 
-- Wireless Headphones with a distance of about 0.05
-- Smart Watch with a distance of about 0.07
+- Wireless Headphones with a cosine distance of about 0.0020
+- Smart Watch with a cosine distance of about 0.0044
 
 ## Explanation
 These products were returned because their vectors are closest to the query vector, which makes them the most semantically similar in this sample dataset.

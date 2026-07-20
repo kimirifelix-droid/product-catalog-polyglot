@@ -4,7 +4,10 @@ SET catalog:product_count 6
 # Set an expiration time of 5 minutes (300 seconds)
 EXPIRE catalog:product_count 300
 
-# Retrieve the cached value
+# Confirm that the key is active and then read it
+TTL catalog:product_count
 GET catalog:product_count
 
-# Expected output: "6"
+# Expected outputs:
+# TTL -> 300
+# GET -> "6"
